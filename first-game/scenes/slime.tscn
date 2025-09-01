@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://d1hrdvs7n33nw"]
+
+[ext_resource type="Script" uid="uid://5fx1j3v370ka" path="res://scripts/slime_dead.gd" id="1_kib5p"]
+[ext_resource type="Script" uid="uid://n7ftgwkqxhgd" path="res://scripts/slime.gd" id="1_p2gj0"]
+[ext_resource type="Texture2D" uid="uid://dk8w60u7bm7en" path="res://assets/sprites/slime_green.png" id="1_t08y7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kib5p"]
+atlas = ExtResource("1_t08y7")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpkrp"]
+atlas = ExtResource("1_t08y7")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jav0"]
+atlas = ExtResource("1_t08y7")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnney"]
+atlas = ExtResource("1_t08y7")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8hunw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kib5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpkrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jav0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnney")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6e4ud"]
+size = Vector2(8, 13)
+
+[node name="slime" type="Node2D"]
+script = ExtResource("1_p2gj0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-27, 8)
+sprite_frames = SubResource("SpriteFrames_8hunw")
+autoplay = "default"
+frame = 2
+frame_progress = 0.484395
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("1_kib5p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-27, 12)
+shape = SubResource("RectangleShape2D_6e4ud")
+
+[node name="Timer" type="Timer" parent="Area2D"]
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+position = Vector2(-27, 12)
+target_position = Vector2(9, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+position = Vector2(-27, 12)
+target_position = Vector2(-9, 0)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="timeout" from="Area2D/Timer" to="Area2D" method="_on_timer_timeout"]
